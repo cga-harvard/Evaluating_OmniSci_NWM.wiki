@@ -23,6 +23,12 @@ daily, 0-30 days -> 85 million rows / day
 Predictions are made daily from 4 different models for every 6 hours up to 720 hours with 19 hour latency, (only for channels and 1km grid params)
 e.g. filename for 6 hour channel prediction made at 6pm by model 1: nwm.t00z.long_range.channel_rt_1.f006.conus.nc
 
+Complicated by each different model being output at different times during the day, e.g. approximately
+* Mem 1: 18h, 01h +1day, 06h +1day, 13h +1day (Model times of ~ 0h, 6h, 12h, 18h)
+* Mem 2: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h) Not sure the model times are the same
+* Mem 3: 12h, 15h39, 21h43, 03h38 +1day (Model times of ~ 0h, 6h, 12h, 18h)
+* Mem 4: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h)
+
 # Datasets:
 
 ## Hydro Channel Network
