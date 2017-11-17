@@ -25,9 +25,31 @@ e.g. filename for 6 hour channel prediction made at 6pm by model 1: nwm.t00z.lon
 
 Complicated by each different model being output at different times during the day, e.g. approximately
 * Mem 1: 18h, 01h +1day, 06h +1day, 13h +1day (Model times of ~ 0h, 6h, 12h, 18h)
-* Mem 2: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h) Not sure the model times are the same
+* Mem 2: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h)
 * Mem 3: 12h, 15h39, 21h43, 03h38 +1day (Model times of ~ 0h, 6h, 12h, 18h)
 * Mem 4: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h)
+
+Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:
+     int time(time=1);
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :long_name = "valid output time";
+      :standard_name = "time";
+      :_ChunkSizes = 1048576; // int
+      :calendar = "gregorian";
+      :_CoordinateAxisType = "Time";
+
+    int reference_time(reference_time=1);
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :standard_name = "forecast_reference_time";
+      :long_name = "model initialization time";
+      :_CoordinateAxisType = "RunTime";
+
+  // global attributes:
+  :TITLE = "OUTPUT FROM HRLDAS v20150506";
+  :model_initialization_time = "2017-11-16_00:00:00";
+  :model_output_valid_time = "2017-11-17_00:00:00";
+  :Conventions = "CF-1.6";
+  :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
 
 # Datasets:
 
