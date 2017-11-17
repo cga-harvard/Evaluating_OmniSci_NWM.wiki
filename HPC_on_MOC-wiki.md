@@ -1,4 +1,5 @@
 Notes on implementing open-source, high-performance spatiotemporal computing on the MOC
+General log for MapD project https://docs.google.com/document/d/1OV8V8ZQ5jsUtWByNONEGUUwfsrLQ0GswWR7FIRWvScM/
 
 ***
 
