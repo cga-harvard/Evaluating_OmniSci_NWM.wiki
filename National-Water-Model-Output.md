@@ -38,18 +38,18 @@ Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:
       :calendar = "gregorian";
       :_CoordinateAxisType = "Time";
 
-    int reference_time(reference_time=1);
+     int reference_time(reference_time=1);
       :units = "minutes since 1970-01-01 00:00:00 UTC";
       :standard_name = "forecast_reference_time";
       :long_name = "model initialization time";
       :_CoordinateAxisType = "RunTime";
 
-  // global attributes:
-  :TITLE = "OUTPUT FROM HRLDAS v20150506";
-  :model_initialization_time = "2017-11-16_00:00:00";
-  :model_output_valid_time = "2017-11-17_00:00:00";
-  :Conventions = "CF-1.6";
-  :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
+    // global attributes:
+     :TITLE = "OUTPUT FROM HRLDAS v20150506";
+     :model_initialization_time = "2017-11-16_00:00:00";
+     :model_output_valid_time = "2017-11-17_00:00:00";
+     :Conventions = "CF-1.6";
+     :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
 
 # Datasets:
 
