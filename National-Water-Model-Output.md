@@ -29,7 +29,8 @@ Complicated by each different model being output at different times during the d
 * Mem 3: 12h, 15h39, 21h43, 03h38 +1day (Model times of ~ 0h, 6h, 12h, 18h)
 * Mem 4: 12h, 15h45, 21h45, 03h48 +1day (Model times of ~ 0h, 6h, 12h, 18h)
 
-Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:
+_Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:_
+
      int time(time=1);
       :units = "minutes since 1970-01-01 00:00:00 UTC";
       :long_name = "valid output time";
