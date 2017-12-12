@@ -72,6 +72,8 @@ _Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:_
 * Stream velocity (velocity, m/s)
 * Channel inflow (q_lateral, m3/sec)
 
+***
+
 ## Reservoirs
 
 ~1200 reservoirs with water surface elevation
@@ -84,6 +86,82 @@ _Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:_
 * Reservoir water surface elevation (elevation, m)
 * Reservoir inflow (inflow, m3/sec)
 * Reservoir outflow (outflow, m3/sec)
+
+***
+
+File "nwm.t00z.analysis_assim.reservoir.tm00.conus.nc"
+File type: Hierarchical Data Format, version 5
+ 
+netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.reservoir.tm00.conus.nc {
+  dimensions:
+    reference_time = 1;
+    time = UNLIMITED;   // (1 currently)
+    feature_id = 1260;
+  variables:
+    float inflow(feature_id=1260);
+      :coordinates = "latitude longitude";
+      :mising_value = -8.9999998E15; // double
+      :valid_range = -10000, 10000; // int
+      :_FillValue = -8.9999998E15f; // float
+      :units = "m3 s-1";
+      :long_name = "Lake Inflow";
+
+    float outflow(feature_id=1260);
+      :long_name = "Lake Outflow";
+      :coordinates = "latitude longitude";
+      :mising_value = -8.9999998E15; // double
+      :valid_range = -10000, 10000; // int
+      :_FillValue = -8.9999998E15f; // float
+      :units = "m3 s-1";
+
+    float elevation(feature_id=1260);
+      :mising_value = -8.9999998E15; // double
+      :valid_range = -100, 25000; // int
+      :_FillValue = -8.9999998E15f; // float
+      :units = "m";
+      :long_name = "Water Surface Elevation";
+      :coordinates = "latitude longitude";
+
+    int reference_time(reference_time=1);
+      :long_name = "model initialization time";
+      :standard_name = "forecast_reference_time";
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :_CoordinateAxisType = "RunTime";
+
+    float latitude(feature_id=1260);
+      :long_name = "Lake latitude";
+      :units = "degrees_north";
+      :standard_name = "latitude";
+      :_CoordinateAxisType = "Lat";
+
+    int time(time=1);
+      :mising_value = -8.9999998E15; // double
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :long_name = "valid output time";
+      :standard_name = "time";
+      :_ChunkSizes = 1048576; // int
+      :calendar = "gregorian";
+      :_CoordinateAxisType = "Time";
+
+    float longitude(feature_id=1260);
+      :standard_name = "longitude";
+      :long_name = "Lake longitude";
+      :units = "degrees_east";
+      :_CoordinateAxisType = "Lon";
+
+    int feature_id(feature_id=1260);
+      :long_name = "Lake COMMON ID";
+      :comment = "ComID from NHDPlusV2 waterbody layer";
+
+  // global attributes:
+  :featureType = "timeSeries";
+  :proj4 = "+proj=longlat +datum=NAD83 +no_defs";
+  :model_initialization_time = "2017-11-07_21:00:00";
+  :model_output_valid_time = "2017-11-08_00:00:00";
+  :esri_pe_string = "GEOGCS[GCS_North_American_1983,DATUM[D_North_American_1983,SPHEROID[GRS_1980,6378137.0,298.257222101]],PRIMEM[Greenwich,0.0],UNIT[Degree,0.017453292519943295]]";
+  :Conventions = "CF-1.6";
+  :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
+}
 
 ## Inundation grid
 
