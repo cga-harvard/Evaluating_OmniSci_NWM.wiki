@@ -1,8 +1,8 @@
 # Output Files Details
 
-* _Time that model was initialized: :model_initialization_time_
-* _Time that model predicts: model_output_valid_time_
-* _Time that model finishes and generates output (only in file timestamp, not in file)_
+* _Time that model was initialized: :model_initialization_time, ssn:valid_time_
+* _Time that model predicts: model_output_valid_time, ssn:phenomenon_time_
+* _Time that model finishes and generates output (only in file timestamp, not in file), ssn:result_time_
 
 ## Analysis & Assimilation: 
 Hourly predictions (marked 0h50 to 17h50 for model times ~0-17h) (1 hour latency) -> 70 million rows / day
