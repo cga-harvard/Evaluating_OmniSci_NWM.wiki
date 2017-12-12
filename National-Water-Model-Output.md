@@ -73,6 +73,70 @@ _Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:_
 * Channel inflow (q_lateral, m3/sec)
 
 ***
+  File "nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc"
+  File type: Hierarchical Data Format, version 5
+ 
+  netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc {
+  dimensions:
+    reference_time = 1;
+    time = UNLIMITED;   // (1 currently)
+    feature_id = 2716897;
+  variables:
+    double velocity(feature_id=2716897);
+      :long_name = "River Velocity";
+      :units = "m s-1";
+      :coordinates = "latitude longitude";
+      :_ChunkSizes = 905633; // int
+
+    double q_lateral(feature_id=2716897);
+      :long_name = "Runoff into channel reach";
+      :units = "m3 s-1";
+      :coordinates = "latitude longitude";
+      :_ChunkSizes = 905633; // int
+
+    double nudge(feature_id=2716897);
+      :long_name = "Amount of stream flow alteration";
+      :units = "m3 s-1";
+      :coordinates = "latitude longitude";
+      :_ChunkSizes = 905633; // int
+
+    double streamflow(feature_id=2716897);
+      :long_name = "River Flow";
+      :units = "m3 s-1";
+      :coordinates = "latitude longitude";
+      :_ChunkSizes = 905633; // int
+
+    int reference_time(reference_time=1);
+      :long_name = "model initialization time";
+      :standard_name = "forecast_reference_time";
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :_CoordinateAxisType = "RunTime";
+
+    int time(time=1);
+      :long_name = "valid output time";
+      :standard_name = "time";
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :_ChunkSizes = 1048576; // int
+      :calendar = "gregorian";
+      :_CoordinateAxisType = "Time";
+
+    int feature_id(feature_id=2716897);
+      :long_name = "Reach ID";
+      :comment = "NHDPlusv2 ComIDs within CONUS, arbitrary Reach IDs outside of CONUS";
+      :_ChunkSizes = 905633; // int
+
+  // global attributes:
+  :featureType = "timeSeries";
+  :proj4 = "+proj=longlat +datum=NAD83 +no_defs";
+  :model_initialization_time = "2017-10-09_21:00:00";
+  :station_dimension = "station";
+  :model_output_valid_time = "2017-10-10_00:00:00";
+  :stream_order_output = 1; // int
+  :cdm_datatype = "Station";
+  :esri_pe_string = "GEOGCS[GCS_North_American_1983,DATUM[D_North_American_1983,SPHEROID[GRS_1980,6378137.0,298.257222101]],PRIMEM[Greenwich,0.0],UNIT[Degree,0.017453292519943295]]";
+  :Conventions = "CF-1.6";
+  :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
+}
 
 ## Reservoirs
 
@@ -88,16 +152,16 @@ _Extract from file information for nwm.t00z.long_range.land_4.f024.conus.nc:_
 * Reservoir outflow (outflow, m3/sec)
 
 ***
-
-File "nwm.t00z.analysis_assim.reservoir.tm00.conus.nc"
-File type: Hierarchical Data Format, version 5
+### File info
+    File "nwm.t00z.analysis_assim.reservoir.tm00.conus.nc"
+    File type: Hierarchical Data Format, version 5
  
-netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.reservoir.tm00.conus.nc {
-  dimensions:
-    reference_time = 1;
-    time = UNLIMITED;   // (1 currently)
-    feature_id = 1260;
-  variables:
+    netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.reservoir.tm00.conus.nc {
+      dimensions:
+        reference_time = 1;
+        time = UNLIMITED;   // (1 currently)
+        feature_id = 1260;
+    variables:
     float inflow(feature_id=1260);
       :coordinates = "latitude longitude";
       :mising_value = -8.9999998E15; // double
@@ -172,6 +236,87 @@ netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.reservoir.tm00.c
 * Result (model run or result) Time
 * Ponded water depth (sfcheadsubrt, mm)
 * Depth to soil saturation (zwattablrt, m)
+
+***
+
+  File "nwm.t00z.analysis_assim.terrain_rt.tm00.conus.nc"
+  File type: Hierarchical Data Format, version 5
+ 
+  netcdf file:/Users/jlieberman/Downloads/nwm.t00z.analysis_assim.terrain_rt.tm00.conus.nc {
+  dimensions:
+    reference_time = 1;
+    y = 15360;
+    time = UNLIMITED;   // (1 currently)
+    x = 18432;
+  variables:
+    double sfcheadsubrt(time=1, y=15360, x=18432);
+      :units = "mm";
+      :long_name = "surface head";
+      :grid_mapping = "ProjectionCoordinateSystem";
+      :proj4 = "+proj=lcc +lat_1=30 +lat_2=60 +lat_0=40 +lon_0=-97 +x_0=0 +y_0=0 +a=6370000 +b=6370000 +units=m +no_defs";
+      :esri_pe_string = "PROJCS[\"Sphere_Lambert_Conformal_Conic\",GEOGCS[\"GCS_Sphere\",DATUM[\"D_Sphere\",SPHEROID[\"Sphere\",6370000.0,0.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"false_easting\",0.0],PARAMETER[\"false_northing\",0.0],PARAMETER[\"central_meridian\",-97.0],PARAMETER[\"standard_parallel_1\",30.0],PARAMETER[\"standard_parallel_2\",60.0],PARAMETER[\"latitude_of_origin\",40.0000076294],UNIT[\"Meter\",1.0]];-35691800 -29075200 126180232.640845;-100000 10000;-100000 10000;0.001;0.001;0.001;IsHighPrecision";
+      :_ChunkSizes = 1, 904, 1085; // int
+
+    char ProjectionCoordinateSystem;
+      :_CoordinateTransformType = "Projection";
+      :transform_name = "lambert_conformal_conic";
+      :grid_mapping_name = "lambert_conformal_conic";
+      :_CoordinateAxes = "y x";
+      :esri_pe_string = "PROJCS[\"Sphere_Lambert_Conformal_Conic\",GEOGCS[\"GCS_Sphere\",DATUM[\"D_Sphere\",SPHEROID[\"Sphere\",6370000.0,0.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"false_easting\",0.0],PARAMETER[\"false_northing\",0.0],PARAMETER[\"central_meridian\",-97.0],PARAMETER[\"standard_parallel_1\",30.0],PARAMETER[\"standard_parallel_2\",60.0],PARAMETER[\"latitude_of_origin\",40.0000076294],UNIT[\"Meter\",1.0]];-35691800 -29075200 126180232.640845;-100000 10000;-100000 10000;0.001;0.001;0.001;IsHighPrecision";
+      :standard_parallel = 30.0, 60.0; // double
+      :longitude_of_central_meridian = -97.0; // double
+      :latitude_of_projection_origin = 40.0000076294; // double
+      :false_easting = 0.0; // double
+      :false_northing = 0.0; // double
+      :earth_radius = 6370000.0; // double
+      :proj4 = "+proj=lcc +lat_1=30 +lat_2=60 +lat_0=40 +lon_0=-97 +x_0=0 +y_0=0 +a=6370000 +b=6370000 +units=m +no_defs";
+      :_CoordinateAxisTypes = "GeoX GeoY";
+
+    double zwattablrt(time=1, y=15360, x=18432);
+      :units = "m";
+      :long_name = "water table depth";
+      :grid_mapping = "ProjectionCoordinateSystem";
+      :proj4 = "+proj=lcc +lat_1=30 +lat_2=60 +lat_0=40 +lon_0=-97 +x_0=0 +y_0=0 +a=6370000 +b=6370000 +units=m +no_defs";
+      :esri_pe_string = "PROJCS[\"Sphere_Lambert_Conformal_Conic\",GEOGCS[\"GCS_Sphere\",DATUM[\"D_Sphere\",SPHEROID[\"Sphere\",6370000.0,0.0]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"false_easting\",0.0],PARAMETER[\"false_northing\",0.0],PARAMETER[\"central_meridian\",-97.0],PARAMETER[\"standard_parallel_1\",30.0],PARAMETER[\"standard_parallel_2\",60.0],PARAMETER[\"latitude_of_origin\",40.0000076294],UNIT[\"Meter\",1.0]];-35691800 -29075200 126180232.640845;-100000 10000;-100000 10000;0.001;0.001;0.001;IsHighPrecision";
+      :_ChunkSizes = 1, 904, 1085; // int
+
+    int reference_time(reference_time=1);
+      :long_name = "model initialization time";
+      :standard_name = "forecast_reference_time";
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :_CoordinateAxisType = "RunTime";
+
+    double y(y=15360);
+      :standard_name = "projection_y_coordinate";
+      :long_name = "y coordinate of projection";
+      :_CoordinateAxisType = "GeoY";
+      :units = "m";
+      :resolution = 250.0; // double
+      :_ChunkSizes = 15360; // int
+
+    int time(time=1);
+      :units = "minutes since 1970-01-01 00:00:00 UTC";
+      :long_name = "valid output time";
+      :standard_name = "time";
+      :_ChunkSizes = 1048576; // int
+      :calendar = "gregorian";
+      :_CoordinateAxisType = "Time";
+
+    double x(x=18432);
+      :standard_name = "projection_x_coordinate";
+      :long_name = "x coordinate of projection";
+      :_CoordinateAxisType = "GeoX";
+      :units = "m";
+      :resolution = 250.0; // double
+      :_ChunkSizes = 18432; // int
+
+  // global attributes:
+  :output_decimation_factor = 1; // int
+  :model_initialization_time = "2017-11-07_21:00:00";
+  :model_output_valid_time = "2017-11-08_00:00:00";
+  :Conventions = "CF-1.6";
+  :_CoordSysBuilder = "ucar.nc2.dataset.conv.CF1Convention";
+}
 
 ## Snow / Runoff Grid 
 
