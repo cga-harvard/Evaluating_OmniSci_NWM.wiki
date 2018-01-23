@@ -1,0 +1,10 @@
+MapD Data Schemas for NWM
+
+ * Terrain data
+
+.Terrain output table
+[width="100%",cols="20,20,20,30",options="header"]
+|===
+|*Table*|*Field*|*NWM Field*|*Comment*
+|NWMTerrain|ModelID|NA|Note
+|===
