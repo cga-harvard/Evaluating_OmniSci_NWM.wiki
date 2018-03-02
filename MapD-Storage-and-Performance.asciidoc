@@ -1,0 +1,87 @@
+# Memory usage for NWM records:
+
+.Here is memory before and after querying a terrain table _analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt_:
+----
+mapdql> \t
+analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB        0.00 MB        0.00 MB        0.00 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB        0.00 MB        0.00 MB        0.00 MB
+
+mapdql> select count(*) from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+EXPR$0
+23521983
+
+mapdql> select min(zwattablrt) from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+EXPR$0
+0
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB       89.73 MB     4096.00 MB     4006.27 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB       89.73 MB     2048.00 MB     1958.27 MB
+
+mapdql> select count(*) from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+EXPR$0
+23521983
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB       89.73 MB     4096.00 MB     4006.27 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB       89.73 MB     2048.00 MB     1958.27 MB
+
+mapdql> select min(x) from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+EXPR$0
+-982875
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB      179.46 MB     4096.00 MB     3916.54 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB      179.46 MB     2048.00 MB     1868.54 MB
+
+mapdql> select max(y) from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+EXPR$0
+-328375
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB      269.19 MB     4096.00 MB     3826.81 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB      269.19 MB     2048.00 MB     1778.81 MB
+
+ 
+mapdql> select distinct valid_time from analysis_assim_terrain_rt_tm00_t00z_20171205_zwattablrt;
+valid_time
+2017-12-05 00:00:00
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    47355.45 MB      448.65 MB     4096.00 MB     3647.35 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9404.53 MB      448.65 MB     2048.00 MB     1599.35 MB
+----
+
+.We can infer various things from this:
+ 1. MapD does indeed cache to disk and only loads memory with the data needed for a query. It does this column by column. Unknown how long data stays in memory, but I logged out of and back into mapdql and it stayed the same
+MapD loads (first) into CPU and from there into GPU. Doesn’t appear (unless the memory may be needed) that removes what is loaded to GPU from CPU
+ 1. The above allocation for zwattablrt comes out to 4 bytes per record after the first query, 8 bytes per record after the second and third, then 8 bytes additional for querying the timestamp. Since those are presumably the actual storage values for floats and timestamps respectively, that seems pretty efficient. The storage is pretty close to the raw space that each number requires. It’s possible that mapdql will also do some run length compression if possible, but probably not since zwattablrt has a lot of duplicates.
+ 1. Therefore, we can load as much data as we have disk space for. The query speed may be limited by CPU and/or GPU memory. Some queries may even fail if the combined CPU + GPU memory is not enough for the query columns to be stored.
+ 1. It does appear that to run fast queries against all the predictions for all of the parameters for all of the country, we’ll need at least the 8-gpu / 96gb instance. The 1-gpu / 12gb instance will be able to run a query of one column over the country (~10gb) but will, for example, not be able to run a space-time query and also return or calculate a corresponding model parameter within gpu memory.
