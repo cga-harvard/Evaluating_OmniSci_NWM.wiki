@@ -1,0 +1,8 @@
+= Challenges
+
+This page is for noting challenges encountered in configuring MapD, scaling, loading, accessing NWM or other data on MOC, AWS, MapD Cloud or other platforms being investigated.
+
+== Scale of NWM data
+
+
+
