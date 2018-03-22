@@ -21,6 +21,15 @@ Community MapD AMI is configured with 100gb of raid0 EBS storage. A 1-GPU instan
  * 1 landscape run (1km grid) holds ~2.3m rows (saturation, ET)
 
 .*DDL Commands*
+
 One goal might be to maintain a current 2-month store of NWM predictions
+
  * There are no MapD DDL commands supported to drop table rows or add / drop columns, so we would need to drop, recreate, and reload a table each time we refreshed the store currency.
  * We could create a new table for each day and drop the oldest table, but this would greatly complicate the SQL commands and joins / unions needed to do retrospective / prospective analysis over more than one day.
+
+.*Mapping*
+
+VEGA supports line and polygon "marks", so we could create a table holding xy coordinates for each stream reach and/or a table with squares for each grid cell. A Vega "specification" script could then request a rendered image from MapD with colors representing model output parameters for each mark. However,
+
+ * Using these marks requires writing VEGA scripts and then submitting them to MapD via their API. This is not supported in the Immerse client
+ * Since the marks are just rendering locations, they are not geospatial datatypes which can be used with spatial operators and/or spatial joins
