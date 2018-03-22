@@ -4,5 +4,23 @@ This page is for noting challenges encountered in configuring MapD, scaling, loa
 
 == Scale of NWM data
 
+.*AWS*
+Community MapD AMI is configured with 100gb of raid0 EBS storage. A 1-GPU instance has 96gb of CPU memory and ~12gb of GPU memory.
 
+.*NWM Data for Texas*
+ * 1 terrain file (250m grid) holds ~23m rows (inundation, depth to watertable) 
+ * For one day of model runs:
+ ** ~100m rows for 4 a&a - 0, 6, 12, 18h
+ ** ~300m rows for 12 shortrange - 6, 12, 18h advance for each of 0, 6, 12, 18h time spots
+ ** ~3300m rows for 144 medrange - 0, 6, 12, 18h advance on each of 9 days for each of 4 time spots
+ * If we cut down medium-range for now to just once / day for 5 days for each time spot, so for the 0 time spot just load 24, 48, 72, 96, 120h. That gives us 4 x 5 x 23 ~ 460m rows. Total of ~860m rows. Make the two variables integers for now, so only 4kb. We should be able to query 5 columns at a time in hot memory. 
+ * If that doesn’t work, try creating two datatables
+ ..  a&a + shortrange ~ 400m rows
+ .. a&a + medrange ~ 560m rows
+ * 1 streamflow run holds ~3.5m rows (streamflow)
+ * 1 landscape run (1km grid) holds ~2.3m rows (saturation, ET)
 
+.*DDL Commands*
+One goal might be to maintain a current 2-month store of NWM predictions
+ * There are no MapD DDL commands supported to drop table rows or add / drop columns, so we would need to drop, recreate, and reload a table each time we refreshed the store currency.
+ * We could create a new table for each day and drop the oldest table, but this would greatly complicate the SQL commands and joins / unions needed to do retrospective / prospective analysis over more than one day.
