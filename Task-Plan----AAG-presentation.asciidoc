@@ -1,0 +1,16 @@
+.*MapD loading*
+ . Select Beginning date of a 10-day period with "interesting weather" in NWM output data store.
+ . Terrain data
+ .. One coordinate table
+ .. Resampled to 1km grid
+ .. Select and load into one table
+ ... Analysis&Assim for first run of each of 10 days 
+ ... MediumRange for 1-10 days in advance of each of 10 days
+ .. Include both parameters: Ponded water depth (sfcheadsubrt, mm) and Depth to soil saturation (zwattablrt, m)
+ . Stream data
+ .. One coordinate table of midpoints
+ .. Select and load into one table
+ ... Analysis&Assim for first run of each of 10 days 
+ ... MediumRange for 1-10 days in advance of each of 10 days
+ .. Include parameters: Streamflow (streamflow, m3/sec), Stream velocity (velocity, m/s), Channel inflow (q_lateral, m3/sec)
+
