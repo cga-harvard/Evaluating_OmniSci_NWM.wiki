@@ -21,3 +21,5 @@
 .Immerse visualization
  . A&A value (grid and stream) for each day 1-10, compared to MR prediction from day 0 for that day
  . A&A value (grid and stream) for day 10, compared to each MR prediction for day 10 from days 0-9
+ . A&A value for grid non-zero ponded water depth compared to MR predictions for subsequent days for q_lateral and streamflow
+ . Others to be explored.
