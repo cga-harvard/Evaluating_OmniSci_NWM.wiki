@@ -1,11 +1,11 @@
 .*MapD loading*
- . Select Beginning date of a 10-day period with "interesting weather" in NWM output data store.
+ . Select Beginning date of a 10-day period with "interesting weather" in NWM output data store. Perhaps start with December 28-30, to include the storms which hit the south and east and then the flooding in LA around the 8th.
  . Terrain data
  .. One coordinate table
  .. Resampled to 1km grid
  .. Select and load into one table
  ... Analysis&Assim for first run of each of 10 days 
- ... MediumRange for 1-10 days in advance of each of 10 days
+ ... MediumRange for 1-10 days in advance of each of 10 days. If possible, only include predictions up to the 10-day window (i.e. 9 for the first day, 8 for the second, etc.)
  .. Include both parameters: Ponded water depth (sfcheadsubrt, mm) and Depth to soil saturation (zwattablrt, m)
  . Stream data
  .. One coordinate table of midpoints
