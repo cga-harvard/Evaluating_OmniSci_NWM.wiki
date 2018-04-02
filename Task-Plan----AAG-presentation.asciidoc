@@ -4,14 +4,14 @@
  .. One coordinate table
  .. Resampled to 1km grid
  .. Select and load into one table
- ... Analysis&Assim (A&A) for first run of each of 10 days 
- ... MediumRange (MR) for 1-10 days in advance of each of 10 days. If possible, only include predictions up to the 10-day window (i.e. 9 for the first day, 8 for the second, etc.)
+ ... Analysis&Assim (A&A) for first run of each of 10 days (e.g. nwm.t00z.analysis_assim.terrain_rt.tm00.conus.nc)
+ ... MediumRange (MR) for 1-10 days in advance of each of 10 days. If possible, only include predictions up to the 10-day window (i.e. 9 for the first day, 8 for the second, etc.) (e.g. nwm.t00z.medium_range.terrain_rt.f024.conus.nc, nwm.t00z.medium_range.terrain_rt.f048.conus.nc, etc.)
  .. Include both parameters: Ponded water depth (sfcheadsubrt, mm) and Depth to soil saturation (zwattablrt, m)
  . Stream data
  .. One coordinate table of midpoints
  .. Select and load into one table
- ... Analysis&Assim for first run of each of 10 days 
- ... MediumRange for 1-10 days in advance of each of 10 days
+ ... Analysis&Assim for first run of each of 10 days (e.g. nwm.t00z.analysis_assim.channel_rt.tm00.conus.nc)
+ ... MediumRange for 1-10 days in advance of each of 10 days ((e.g. nwm.t00z.medium_range.channel_rt.f024.conus.nc, nwm.t00z.medium_range.channel_rt.f048.conus.nc, etc.)
  .. Include parameters: Streamflow (streamflow, m3/sec), Stream velocity (velocity, m/s), Channel inflow (q_lateral, m3/sec)
 
 .QGIS visualization
@@ -21,5 +21,5 @@
 .Immerse visualization
  . A&A value (grid and stream) for each day 1-10, compared to MR prediction from day 0 for that day
  . A&A value (grid and stream) for day 10, compared to each MR prediction for day 10 from days 0-9
- . A&A value for grid non-zero ponded water depth compared to MR predictions for subsequent days for q_lateral and streamflow
+ . A&A value for grid non-zero ponded water depth compared to A&A amd MR predictions for same and subsequent days for q_lateral and streamflow (time for surface flow to add to streamflow.
  . Others to be explored.
