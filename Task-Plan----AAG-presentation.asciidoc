@@ -4,8 +4,8 @@
  .. One coordinate table
  .. Resampled to 1km grid
  .. Select and load into one table
- ... Analysis&Assim for first run of each of 10 days 
- ... MediumRange for 1-10 days in advance of each of 10 days. If possible, only include predictions up to the 10-day window (i.e. 9 for the first day, 8 for the second, etc.)
+ ... Analysis&Assim (A&A) for first run of each of 10 days 
+ ... MediumRange (MR) for 1-10 days in advance of each of 10 days. If possible, only include predictions up to the 10-day window (i.e. 9 for the first day, 8 for the second, etc.)
  .. Include both parameters: Ponded water depth (sfcheadsubrt, mm) and Depth to soil saturation (zwattablrt, m)
  . Stream data
  .. One coordinate table of midpoints
@@ -14,3 +14,10 @@
  ... MediumRange for 1-10 days in advance of each of 10 days
  .. Include parameters: Streamflow (streamflow, m3/sec), Stream velocity (velocity, m/s), Channel inflow (q_lateral, m3/sec)
 
+.QGIS visualization
+ . Time to load and visualize one of the 1km grid netcdf files 
+ . Time to load and visualize nationwide stream midpoints
+
+.Immerse visualization
+ . A&A value (grid and stream) for each day 1-10, compared to MR prediction from day 0 for that day
+ . A&A value (grid and stream) for day 10, compared to each MR prediction for day 10 from days 0-9
