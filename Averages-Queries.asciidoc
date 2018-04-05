@@ -26,6 +26,7 @@ select * from channel_anomaly_flow where feature_id = 255634 limit 3;
 _Exception: Query would require a scan without a limit on table(s): nwm_channel, channel_coord_avg_
 
 select a.feature_id, b.longitude, b.latitude, (a.streamflow - b.avgflow) as anomflow, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id where a.feature_id=255634 limit 3;
+
 feature_id
 longitude
 latitude
