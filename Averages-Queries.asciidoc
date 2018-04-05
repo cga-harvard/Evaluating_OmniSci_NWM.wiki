@@ -1,0 +1,60 @@
+*Add averages:*
+
+create table nwm_channel_avg as select feature_id, avg(streamflow) as avgflow, avg(velocity) as avgvelocity, avg(q_lateral) as avglateral from nwm_channel where phenomenon_time=valid_time group by feature_id;
+
+create table channel_coord_avg as select a.feature_id, a.longitude, a.latitude, b.avgflow, b.avgvelocity, b.avglateral from channel_coordinates a, nwm_channel_avg b where a.feature_id = b.feature_id;
+
+create view channel_anomaly as select a.feature_id, b.longitude, b.latitude, (a.streamflow - b.avgflow) as anomflow, (a.velocity - b.avgvelocity) as anomvelocity, (a.q_lateral - b.avglateral) as anomlateral, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id;
+
+>select * from channel_anomaly where anomlateral > 0 limit 10;
+
+_Exception: Query would require a scan without a limit on table(s): nwm_channel, channel_coord_avg_
+
+create view channel_proto as select a.feature_id, b.longitude, b.latitude, a.streamflow, b.avgflow, a.velocity, b.avgvelocity, a.q_lateral, b.avglateral, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id;
+
+select vtime, ptime, streamflow - avgflow as anomflow from channel_proto where feature_id=398238;
+Wed Jan 03 2018 19:00:00 GMT-0500 (EST)
+Sat Jan 06 2018 19:00:00 GMT-0500 (EST)
+-1.7399999999999998
+
+*Weirdness:*
+
+create view channel_anomaly_flow as select a.feature_id, b.longitude, b.latitude, (a.streamflow - b.avgflow) as anomflow, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id;
+
+select * from channel_anomaly_flow where feature_id = 255634 limit 3;
+
+_Exception: Query would require a scan without a limit on table(s): nwm_channel, channel_coord_avg_
+
+select a.feature_id, b.longitude, b.latitude, (a.streamflow - b.avgflow) as anomflow, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id where a.feature_id=255634 limit 3;
+feature_id
+longitude
+latitude
+anomflow
+vtime
+ptime
+255634
+-97.62583923339844
+35.576416015625
+0.0030000000000000165
+Sun Dec 31 2017 19:00:00 GMT-0500 (EST)
+Sun Dec 31 2017 19:00:00 GMT-0500 (EST)
+255634
+-97.62583923339844
+35.576416015625
+0.0030000000000000165
+Mon Jan 01 2018 19:00:00 GMT-0500 (EST)
+Mon Jan 01 2018 19:00:00 GMT-0500 (EST)
+255634
+-97.62583923339844
+35.576416015625
+0.0030000000000000165
+Tue Jan 02 2018 19:00:00 GMT-0500 (EST)
+Tue Jan 02 2018 19:00:00 GMT-0500 (EST)
+
+_Success: 3 rows in 786ms_
+
+*Does not like views with joins*
+
+create table channel_flow_anomaly as select a.feature_id, b.longitude, b.latitude, (a.streamflow - b.avgflow) as anomflow, a.valid_time as vtime, a.phenomenon_time as ptime from nwm_channel a join channel_coord_avg b on a.feature_id=b.feature_id;
+
+_Exception: Query couldn't keep the entire working set of columns in GPU memory_
