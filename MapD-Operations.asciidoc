@@ -1,0 +1,56 @@
+=== Startup and memory configuration
+
+ * Remove (excessive) safeguards and utilize CPU memory better: use switches in mapd.conf
+....
+enable-watchdog = false
+allow-cpu-retry = true
+....
+ * Restarting the server:
+....
+ps -ax |grep mapd
+sudo systemctl stop mapd_server
+sudo systemctl stop mapd_web_server
+sudo systemctl start mapd_server
+sudo systemctl start mapd_web_server
+....
+ * Check processes:
+....
+[centos@ip-172-31-20-253 ~]$ ps -ax |grep mapd
+ 1710 ?        Ssl    0:32 /raidStorage/prod/mapd/bin/mapd_server --config /raidStorage/prod/mapd-storage/mapd.conf
+ 1711 ?        Ssl    0:00 /raidStorage/prod/mapd/bin/mapd_web_server --config /raidStorage/prod/mapd-storage/mapd.conf
+ 1874 ?        Sl     0:09 -Xmx1024m -jar /opt/mapd/bin/calcite-1.0-SNAPSHOT-jar-with-dependencies.jar -e /opt/mapd/QueryEngine/ -d /raidStorage/prod/mapd-storage/data -p 9093 -m 9091
+ 2577 pts/0    S+     0:00 grep --color=auto mapd
+....
+ * Check gpu subsystem status:
+....
+[centos@ip-172-31-20-253 ~]$ nvidia-smi
+Fri Apr 13 14:47:51 2018       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 390.30                 Driver Version: 390.30                    |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla K80           On   | 00000000:00:1E.0 Off |                    0 |
+| N/A   50C    P0    55W / 149W |   4232MiB / 11441MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|    0      1710    C+G   /raidStorage/prod/mapd/bin/mapd_server      4216MiB |
++-----------------------------------------------------------------------------+
+....
+_May need to restart entire instance if GPU process is not running and doesn't restart with systemctl_
+ * Check memory in mapdql:
+....
+mapdql> \memory_summary
+MapD Server CPU Memory Summary:
+            MAX            USE      ALLOCATED           FREE
+    48993.82 MB     1658.09 MB     4096.00 MB     2437.91 MB
+
+MapD Server GPU Memory Summary:
+[GPU]            MAX            USE      ALLOCATED           FREE
+  [0]     9405.84 MB     1243.56 MB     2048.00 MB      804.44 MB
+....
