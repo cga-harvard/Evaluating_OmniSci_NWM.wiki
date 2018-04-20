@@ -1,9 +1,22 @@
 == Tables, columns, and memory in MapD
 
-MapD is a column-oriented relational database without indexes. This means
+=== Columns and space
+MapD is a column-oriented relational database without indexes. This means:
+
  * MapD can perform many / most SQL queries but loads data table columns as needed into CPU and/or GPU memory to execute them.
  * Every query involves a full scan of each relevant column. This is much faster than other RDBMS' in GPU memory, but slower if performed in CPU memory.
- * Since GPU memory is _generally_ more limited than CPU memory, it is important to size the data used by interactive queries (e.g. for visualization) to fit into GPU memory. Operations that prepare columns (once) for interaction are reasonable to run more slowly and so only need to fit into CPU memory. The total database size is only limited by disk space, so large datasets may be loaded into MapD, then a subset queried to create "working columns" that fit into GPU memory for fast operation:
+ * Since GPU memory is _generally_ more limited than CPU memory, it is important to size the data used by interactive queries (e.g. for visualization) to fit into GPU memory. Operations that prepare columns (once) for interaction are reasonable to run more slowly and so only need to fit into CPU memory. The total database size is only limited by disk space, so large datasets may be loaded into MapD, then a subset queried to create even smaller "working columns" that fit into GPU memory for fast operation:
 
+image::https://github.com/cga-harvard/HPC_on_MOC/wiki/images/MapD_Data_Size.png[Data Size]
 
+ * This does mean that both the number and length of columns to be queried, e.g. in a map, needs to be carefully planned in order to handle the most data in the fasted way.
 
+=== MapD configuration
+
+The default configuration for MapD protects the user from slowdowns by requiring queries to run in GPU memory and terminating them if they appear to large to do so. In order to have the freedom and responsibility of deciding which queries run where, a couple of configuration switches need to be set in the mapd.conf file:
+
+...
+
+=== Mapdql options
+
+* Mapdql slash commands are important for carrying this out:
