@@ -1,0 +1,9 @@
+== Tables, columns, and memory in MapD
+
+MapD is a column-oriented relational database without indexes. This means
+ * MapD can perform many / most SQL queries but loads data table columns as needed into CPU and/or GPU memory to execute them.
+ * Every query involves a full scan of each relevant column. This is much faster than other RDBMS' in GPU memory, but slower if performed in CPU memory.
+ * Since GPU memory is _generally_ more limited than CPU memory, it is important to size the data used by interactive queries (e.g. for visualization) to fit into GPU memory. Operations that prepare columns (once) for interaction are reasonable to run more slowly and so only need to fit into CPU memory. The total database size is only limited by disk space, so large datasets may be loaded into MapD, then a subset queried to create "working columns" that fit into GPU memory for fast operation:
+
+
+
