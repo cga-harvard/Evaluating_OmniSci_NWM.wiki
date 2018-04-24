@@ -28,7 +28,14 @@ One goal might be to maintain a current 2-month store of NWM predictions
  * We could create a new table for each day and drop the oldest table, but this would greatly complicate the SQL commands and joins / unions needed to do retrospective / prospective analysis over more than one day.
 
 .*Column Preparation*
-In principle, the memory intensive operations to join and prepare columns for analysis and visualization can take advantage  of CPU memory and switches (e.g. turning off watchdog, using \cpu in mapdql) to allow processing in CPU memory. In practice, though, queries seem to fail without using more than a fraction of the available CPU memory, never more than the equivalent GPU memory, although that might be a coincidence.
+ * In principle, the memory intensive operations to join and prepare columns for analysis and visualization can take advantage  of CPU memory and switches (e.g. turning off watchdog, using \cpu in mapdql) to allow processing in CPU memory. In practice, though, queries seem to fail without using more than a fraction of the available CPU memory, never more than the equivalent GPU memory, although that might be a coincidence.
+ * The lack of tooling means that a lot of data prep has to be done outside of MapD. Example: joining of county names to streamflow data:
+ ** Obtain file of US counties, convert to csv, build column in correct format in Excel (e.g. "Neward County, DE"), export to csv, load into QGIS and then PostGIS, join with county geometries.
+ ** Obtain stream midpoint NetCDF file, load into QGIS, save as point layer, load into PostGIS. 
+ ** Spatial join with Counties file using ST_Contains.
+ ** Export stream midpoint file with county-state column through QGIS to csv and import into MapD through Immerse.
+ ** Create table of average flows / velocities per stream from model output table, join to stream midpoints.
+ ** Join new stream midpoint file with streamflow / velocity data file to produce columns of workable size.
 
 
 .*Mapping*
