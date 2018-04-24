@@ -27,6 +27,10 @@ One goal might be to maintain a current 2-month store of NWM predictions
  * There are no MapD DDL commands supported to drop table rows or add / drop columns, so we would need to drop, recreate, and reload a table each time we refreshed the store currency.
  * We could create a new table for each day and drop the oldest table, but this would greatly complicate the SQL commands and joins / unions needed to do retrospective / prospective analysis over more than one day.
 
+.*Column Preparation*
+In principle, the memory intensive operations to join and prepare columns for analysis and visualization can take advantage  of CPU memory and switches (e.g. turning off watchdog, using \cpu in mapdql) to allow processing in CPU memory. In practice, though, queries seem to fail without using more than a fraction of the available CPU memory, never more than the equivalent GPU memory, although that might be a coincidence.
+
+
 .*Mapping*
 
 VEGA supports line and polygon "marks", so we could create a table holding xy coordinates for each stream reach and/or a table with squares for each grid cell. A Vega "specification" script could then request a rendered image from MapD with colors representing model output parameters for each mark. However,
