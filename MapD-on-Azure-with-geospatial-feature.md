@@ -27,8 +27,10 @@ MapD Features:
 
 Additional Notes:
 
-* MapD has feature called rowing table to keep most recent and delete the oldest to keep a certain number of rows in database always which we could use to keep running data. Randy to send about this documentation on email.
+* MapD has feature called rowing table to keep most recent and delete the oldest to keep a certain number of rows in database always which we could use to keep running data. Randy to send documentation about this  on email.
 
-* Time functionality to be implemented/tested in Vega by Randy on our dataset 
+* Time functionality to be implemented/tested in Vega by Randy on our dataset. 
+
+* Ben to add Randy to our slack channel.
 
 
