@@ -7,7 +7,7 @@ Geospatial features:
 Geospatial functions
 
 * Contains
-More to be confirmed by Randy on email
+* More to be confirmed by Randy on email
 
 Instance Features:
 
@@ -17,13 +17,13 @@ Instance Features:
 * 1 TB disk space (expandable if needed)
 * Connection to back end possible by ssh or by connection string using pymapd
 
-Randy to add you public key to Azure instance to get us ssh
+* Randy to add you public key to Azure instance to get us ssh
 
 MapD Features:
 
 * mapdql
 * Thrift Api
-Vega? (to be confirmed by Randy on email)
+* Vega? (to be confirmed by Randy on email)
 
 Additional Notes:
 
