@@ -33,4 +33,14 @@ Additional Notes:
 
 * Ben to add Randy to our slack channel.
 
+**Running data in MapD table**
+
+https://www.mapd.com/docs/latest/mapd-core-guide/tables/
+
+under the 'WITH Clause <property>' section, it references the `max_rows` parameter
+so if you can do a quick calculation of how many rows represents the amount of days you want to keep, then you can set `max_rows` to that in your table definition
+and this will roll-off rows automatically as more rows are inserted
+
+using sharding (the section below the WITH Clause section) might be useful as well, as 4 GPUs are allocated to our VM
+
 
