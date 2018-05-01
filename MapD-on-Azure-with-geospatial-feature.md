@@ -1,15 +1,15 @@
-Geospatial features:
+**Geospatial features:**
 
 * Point 
 * Lines
 * Polygon
 
-Geospatial functions
+**Geospatial functions**
 
 * Contains
 * More to be confirmed by Randy on email
 
-Instance Features:
+**Instance Features:**
 
 * Azure Full Enterprise instance
 * Resources exclusive to CGA
@@ -19,13 +19,13 @@ Instance Features:
 
 * Randy to add you public key to Azure instance to get us ssh
 
-MapD Features:
+**MapD Features:**
 
 * mapdql
 * Thrift Api
 * Vega? (to be confirmed by Randy on email)
 
-Additional Notes:
+**Additional Notes:**
 
 * MapD has feature called rowing table to keep most recent and delete the oldest to keep a certain number of rows in database always which we could use to keep running data. Randy to send documentation about this  on email.
 
